@@ -29,8 +29,8 @@ Thumbs.db
 *.bin
 *.pt
 *.gguf
-models/
-loras/
+/models/
+/loras/
 
 # Logs
 *.log
