@@ -1,0 +1,47 @@
+# LoRA Adapter Inference Configuration
+# =====================================
+
+# Base model settings
+model:
+  # Path to the quantized base model directory (EXL2 or GPTQ format)
+  model_dir: "/path/to/your/exl2-model"
+  # Maximum sequence length for the KV cache
+  max_seq_len: 32768
+
+# LoRA adapter settings
+lora:
+  # Path to the LoRA adapter directory (HuggingFace PEFT format)
+  # Must contain adapter_config.json and adapter_model.safetensors (or .bin)
+  lora_dir: "/path/to/your/lora-adapter"
+  # LoRA strength multiplier (1.0 = full adapter effect)
+  lora_scaling: 1.0
+
+# Generation settings
+generation:
+  # Maximum number of new tokens to generate
+  max_new_tokens: 500
+  # Prepend BOS (beginning-of-sequence) token
+  add_bos: true
+  # Stop conditions (token strings or special tokens)
+  stop_conditions:
+    - "###"
+
+# Sampling settings
+sampling:
+  # Use greedy decoding (deterministic output)
+  greedy: true
+  # Settings below only apply when greedy is false
+  temperature: 0.8
+  top_k: 50
+  top_p: 0.8
+  token_repetition_penalty: 1.025
+
+# Prompt settings
+prompt:
+  # System/instruction text (optional)
+  system: ""
+  # User input text
+  user: "Hello, how are you?"
+  # Prompt template format string
+  # Use {system} and {user} as placeholders
+  template: "{system}\n{user}"
